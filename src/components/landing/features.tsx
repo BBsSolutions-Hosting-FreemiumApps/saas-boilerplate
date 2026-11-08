@@ -1,6 +1,18 @@
-const features = [
+import { Icon, type IconName } from "@/components/ui/icon";
+
+const features: {
+  n: string;
+  icon: IconName;
+  label: string;
+  title: string;
+  copy: string;
+  example: string;
+  caption: string;
+  flow: string;
+}[] = [
   {
     n: "01",
+    icon: "mail",
     label: "Email Replier",
     title: "An inbox with a head start.",
     copy: "Start with an AI-written draft instead of a blank reply. Review the wording before anything is sent.",
@@ -11,6 +23,7 @@ const features = [
   },
   {
     n: "02",
+    icon: "send",
     label: "Lead Follow-up",
     title: "Keep the conversation going.",
     copy: "Give new enquiries a clear next step, from the first response to a meeting invitation.",
@@ -21,6 +34,7 @@ const features = [
   },
   {
     n: "03",
+    icon: "chart",
     label: "Daily Operations Reporter",
     title: "Close the day with clarity.",
     copy: "Bring activity and outstanding tasks into one concise report, so you know what needs your attention.",
@@ -30,6 +44,7 @@ const features = [
     flow: "Daily activity → Summary → Your next actions",
   },
 ];
+
 export function Features() {
   return (
     <section id="features" className="section shell">
@@ -38,32 +53,40 @@ export function Features() {
         <h2>
           Three workflows.
           <br />
-          Fewer loose ends.
+          <em>Fewer loose ends.</em>
         </h2>
         <p>
-          Explore what each automation is designed to do. Open an example to see
-          the kind of output you can expect.
+          Explore what each automation is designed to do, with a sample of the
+          output you can expect.
         </p>
       </div>
       <div id="examples" className="feature-grid">
         {features.map((f) => (
           <article className="feature-card" key={f.n}>
-            <div className="feature-label">
-              <span>{f.n}</span>
-              {f.label}
+            <div className="feature-top">
+              <span className="feature-icon">
+                <Icon name={f.icon} />
+              </span>
+              <span className="feature-number" aria-hidden="true">
+                {f.n}
+              </span>
             </div>
+            <p className="feature-label">{f.label}</p>
             <h3>{f.title}</h3>
-            <p>{f.copy}</p>
-            <details>
-              <summary>
-                View an example <span aria-hidden="true">+</span>
-              </summary>
-              <div className="example">
+            <p className="feature-copy">{f.copy}</p>
+            <figure className="sample">
+              <blockquote>
                 <p>{f.example}</p>
-                <small>{f.caption}</small>
-              </div>
-            </details>
-            <p className="flow">{f.flow}</p>
+              </blockquote>
+              <figcaption>{f.caption}</figcaption>
+            </figure>
+            <ol className="flow" aria-label="Workflow steps">
+              {f.flow.split(" → ").map((step) => (
+                <li key={step}>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
           </article>
         ))}
       </div>

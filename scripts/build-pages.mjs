@@ -5,7 +5,7 @@ import path from "node:path";
 // Separate static landing page from server-only authentication and billing.
 const target = path.resolve(".pages-build");
 await mkdir(path.join(target, "src/app"), { recursive: true });
-for (const name of ["page.tsx", "layout.tsx", "globals.css"]) {
+for (const name of ["page.tsx", "layout.tsx", "globals.css", "icon.svg"]) {
   await cp(`src/app/${name}`, path.join(target, "src/app", name));
 }
 for (const name of ["components", "config"]) {
