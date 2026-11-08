@@ -3,6 +3,9 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 // Separate static landing page from server-only authentication and billing.
+// Default: served under /saas-boilerplate (GitHub Pages project site).
+// "--root": served from the top of a domain (e.g. a static site on its own host).
+const basePath = process.argv.includes("--root") ? "" : "/saas-boilerplate";
 const target = path.resolve(".pages-build");
 await mkdir(path.join(target, "src/app"), { recursive: true });
 for (const name of ["page.tsx", "layout.tsx", "globals.css", "icon.svg"]) {
@@ -50,7 +53,7 @@ await writeFile(
 );
 await writeFile(
   path.join(target, "next.config.mjs"),
-  `export default {output:'export',outputFileTracingRoot:process.cwd(),basePath:'/saas-boilerplate',trailingSlash:true,images:{unoptimized:true}};`,
+  `export default {output:'export',outputFileTracingRoot:process.cwd(),basePath:'${basePath}',trailingSlash:true,images:{unoptimized:true}};`,
 );
 const result = spawnSync(
   process.execPath,

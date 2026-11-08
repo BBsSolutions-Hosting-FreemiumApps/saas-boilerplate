@@ -12,6 +12,7 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "build:pages": "node scripts/build-pages.mjs",
+    "build:root": "node scripts/build-pages.mjs --root",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
