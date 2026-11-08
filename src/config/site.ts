@@ -1,5 +1,10 @@
 export const siteConfig = {
-  name: "SaaS Boilerplate",
+  name: "BBS Solutions",
   description:
-    "Minimal Next.js SaaS starter: Drizzle ORM, Auth.js, Stripe quarterly billing.",
+    "Less admin. More time for customers. Explore email replies, lead follow-up and daily reporting.",
 };
+export const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "";
+export const checkoutUrl = (plan: string) =>
+  appUrl
+    ? `${appUrl}/api/checkout?plan=${encodeURIComponent(plan)}`
+    : "#availability";

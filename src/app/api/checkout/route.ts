@@ -29,7 +29,7 @@ async function createCheckoutUrl(origin: string, planId: string) {
     mode: plan.billing === "one_time" ? "payment" : "subscription",
     line_items: [{ price: priceId, quantity: 1 }],
     success_url: `${origin}/billing/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/pricing`,
+    cancel_url: `${origin}/#pricing`,
     metadata: { planId },
   });
 

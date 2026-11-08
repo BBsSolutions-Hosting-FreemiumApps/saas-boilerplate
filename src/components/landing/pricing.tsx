@@ -1,72 +1,66 @@
-import { PLANS, type PlanId } from "@/lib/stripe/plans";
-
-const QUARTERLY: PlanId[] = ["starter", "pro", "business"];
-
+import { PLANS } from "@/lib/stripe/plans";
+import { appUrl, checkoutUrl } from "@/config/site";
 export function Pricing() {
   return (
-    <section id="pricing" className="scroll-mt-24 border-t border-neutral-200 dark:border-neutral-800">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Simple quarterly pricing
-          </h2>
-          <p className="mt-4 text-neutral-600 dark:text-neutral-400">
-            Pick the apps you need. Billed per quarter, cancel anytime — or
-            take the all-access pass to try everything first.
+    <section id="pricing" className="pricing-section">
+      <div className="shell section">
+        <div className="section-heading">
+          <p className="eyebrow">Keep it simple</p>
+          <h2>Choose what works for you.</h2>
+          <p>
+            One workflow or all three. Clear quarterly prices, with the monthly
+            equivalent shown for easy comparison.
           </p>
         </div>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {QUARTERLY.map((planId) => {
-            const plan = PLANS[planId];
+        <div className="price-grid">
+          {(["starter", "pro", "business"] as const).map((id, i) => {
+            const p = PLANS[id];
             return (
-              <div
-                key={plan.id}
-                className="flex flex-col rounded-2xl border border-neutral-200 p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-neutral-200/50 dark:border-neutral-800 dark:hover:shadow-neutral-900/50"
+              <article
+                className={
+                  "price-card " + (id === "business" ? "featured" : "")
+                }
+                key={id}
               >
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-                  {plan.name}
-                </h3>
-                <p className="mt-4 text-4xl font-bold">€{plan.priceEur}</p>
-                <p className="mt-1 text-sm text-neutral-500">per quarter</p>
-                <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
-                  {plan.tagline}
+                <p className="eyebrow">
+                  {p.name}
+                  {id === "business" ? " · Full collection" : ""}
                 </p>
-                <a
-                  href={`/api/checkout?plan=${plan.id}`}
-                  className="mt-6 rounded-full border border-neutral-300 px-4 py-2 text-center text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
-                >
-                  Get {plan.name}
+                <h3>
+                  €{p.priceEur}
+                  <span> / quarter</span>
+                </h3>
+                <p>Equivalent to €{p.priceEur / 3} per month</p>
+                <hr />
+                <p>
+                  {
+                    [
+                      "Choose the workflow you need most.",
+                      "Bring two everyday workflows together.",
+                      "Email, lead follow-up and daily reporting.",
+                    ][i]
+                  }
+                </p>
+                <a className="button" href={checkoutUrl(id)}>
+                  {appUrl ? "Choose " + p.name : "Check availability"} →
                 </a>
-              </div>
+              </article>
             );
           })}
-
-          {/* Trial card — highlighted */}
-          <div className="relative flex flex-col rounded-2xl border-2 border-foreground p-6 lg:-my-3 lg:py-9">
-            <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-foreground px-3 py-0.5 text-xs font-semibold text-background">
-              Start here
-            </span>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-              {PLANS.trial.name}
-            </h3>
-            <p className="mt-4 text-4xl font-bold">€{PLANS.trial.priceEur}</p>
-            <p className="mt-1 text-sm text-neutral-500">one-time</p>
-            <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
-              {PLANS.trial.tagline}
-            </p>
-            <a
-              href="/api/checkout?plan=trial"
-              className="mt-6 rounded-full bg-foreground px-4 py-2 text-center text-sm font-medium text-background transition hover:opacity-80"
-            >
-              Start Trial
-            </a>
-          </div>
         </div>
-
-        <p className="mt-10 text-center text-xs text-neutral-500">
-          All prices excl. VAT · Secure checkout by Stripe · Switch plans
-          anytime
+        <div className="trial">
+          <div>
+            <p className="eyebrow">Prefer to explore first?</p>
+            <h3>All three apps. 14 days. €{PLANS.trial.priceEur}.</h3>
+            <p>A one-time pass, separate from the quarterly plans.</p>
+          </div>
+          <a className="button" href={checkoutUrl("trial")}>
+            {appUrl ? "Start 14-day pass" : "View launch information"} →
+          </a>
+        </div>
+        <p className="fine">
+          All prices exclude VAT. Quarterly plans are billed every three months,
+          not monthly.
         </p>
       </div>
     </section>

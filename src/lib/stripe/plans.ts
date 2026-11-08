@@ -51,7 +51,7 @@ export const PLANS: Record<PlanId, Plan> = {
 };
 
 export function isPlanId(value: string): value is PlanId {
-  return value in PLANS;
+  return Object.prototype.hasOwnProperty.call(PLANS, value);
 }
 
 export function getStripePriceId(planId: PlanId): string | null {

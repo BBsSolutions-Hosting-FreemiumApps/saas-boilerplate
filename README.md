@@ -78,3 +78,27 @@ npm run db:studio      # Drizzle Studio
 - Auth callback hooks are commented stubs in `src/lib/auth.ts`.
 - Checkout route creates a bare Checkout Session; trial behavior and
   customer reuse to be decided during billing refactor.
+
+## Landing page and GitHub Pages
+
+The public landing page now uses BBS Solutions branding, responsive layouts,
+accessible native disclosures, illustrative workflow examples and quarterly
+prices with monthly equivalents. No customer statistics are represented as real.
+
+Run `npm ci`, `npm run typecheck` and `npm run build:pages`.
+The static output is `.pages-build/out`. The build stages the landing page
+separately so server-only authentication and checkout routes are never exported.
+In GitHub Settings > Pages, select GitHub Actions as the publishing source to
+use `.github/workflows/pages.yml` when changes reach main.
+
+Without NEXT_PUBLIC_APP_URL the page is explicitly a preview: sign-in and
+purchase buttons are replaced by examples and launch information, avoiding
+broken API links. This does not implement working automations or billing.
+Only configure NEXT_PUBLIC_APP_URL (an HTTPS application origin, without a
+trailing slash) after the standalone application is deployed and verified.
+Set it as a GitHub Actions repository variable for the landing-page build.
+
+Before accepting payments: finish Stripe webhooks and access provisioning,
+confirm Google OAuth, usage limits, cancellation rules, privacy/terms and
+contact details. The original backend contains placeholders for these items.
+The existing plan amounts have not changed.
