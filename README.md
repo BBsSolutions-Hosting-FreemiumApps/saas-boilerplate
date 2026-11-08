@@ -24,8 +24,9 @@ src/
     billing/success/        # post-payment stub page
     layout.tsx  page.tsx  globals.css
   components/
-    layout/             # header, footer
-    pricing/            # pricing table
+    landing/            # hero, features, pricing, faq, closing cta
+    layout/             # header, footer, mobile menu, brand mark
+    ui/                 # small shared pieces (inline icons)
   config/               # site config
   db/                   # drizzle client + schema (users, subscriptions, usage_logs)
   lib/
@@ -33,6 +34,14 @@ src/
     env.ts              # env accessors
     stripe/             # stripe client + plan definitions
 ```
+
+## Design
+
+Colours, fonts, radii and shadows are CSS variables at the top of
+`src/app/globals.css` — change the palette there. Fonts (Manrope + Instrument
+Serif italic) are self-hosted through Fontsource, so the page makes no requests
+to Google. The `B` mark is a placeholder (`src/app/icon.svg` and
+`src/components/layout/brand-mark.tsx`); swap in the real logo there.
 
 ## Plans (quarterly)
 
