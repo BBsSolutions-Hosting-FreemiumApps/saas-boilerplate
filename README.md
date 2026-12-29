@@ -4,6 +4,9 @@ Minimal, clean boilerplate intended for later refactoring.
 
 ## Stack
 
+![Preview](preview.png)
+
+
 | Concern    | Choice                                  |
 | ---------- | --------------------------------------- |
 | Framework  | Next.js 15 (App Router, TypeScript)     |
